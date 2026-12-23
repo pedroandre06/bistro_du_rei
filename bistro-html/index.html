@@ -309,6 +309,41 @@ a.ccard-val:hover { text-decoration: underline; text-decoration-thickness: 2px; 
   *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
   .btn:hover, .info:hover, .prato-card:hover, .ccard:hover, .av-card:hover, .zap-flutuante:hover, .foto-btn:hover img, .prato-card:hover .prato-foto img, .info:hover .info-ico, .marca:hover .marca-img { transform: none; }
 }
+/* ---------- destaques com fotos grandes ---------- */
+.destaques .cabeca { text-align: center; }
+.destaques .cabeca h2::after { margin-inline: auto; }
+.destaques .lead { margin-inline: auto; }
+.dest-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+.dest-grid li { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 999px 999px var(--raio) var(--raio); box-shadow: var(--sombra-forte); border: 3px solid var(--ouro); background: var(--tom); }
+.dest-grid li:nth-child(even) { transform: translateY(1.5rem); }
+.dest-grid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+.dest-grid li:hover img { transform: scale(1.09); }
+.dest-grid li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(61, 14, 22, .9), transparent 48%); }
+.dest-grid span { position: absolute; left: .8rem; right: .8rem; bottom: 1rem; z-index: 1; text-align: center; color: #fff; font-family: var(--serif); font-size: 1.25rem; line-height: 1.2; }
+@media (max-width: 860px) { .dest-grid { grid-template-columns: repeat(2, 1fr); } .dest-grid li:nth-child(even) { transform: none; } .dest-grid span { font-size: 1.05rem; } }
+
+/* ---------- faixa com foto ---------- */
+.faixa-foto { position: relative; color: #fff; text-align: center; padding-block: clamp(4rem, 10vw, 7.5rem); background: var(--vinho-fundo) url("images/restaurante/buffet-self-service.webp") center / cover no-repeat; border-block: 4px solid var(--ouro); }
+@media (min-width: 1000px) { .faixa-foto { background-attachment: fixed; } }
+.faixa-foto::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(61, 14, 22, .92), rgba(107, 26, 38, .72)); }
+.faixa-foto .wrap { position: relative; }
+.faixa-foto h2 { color: #fff; }
+.passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin: 2.4rem 0 2rem; padding: 0; list-style: none; counter-reset: passo; }
+.passos li { counter-increment: passo; padding: 1.6rem 1.2rem; border-radius: 20px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .3); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.passos li::before { content: counter(passo); display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto .9rem; border-radius: 50%; background: var(--ouro); color: var(--vinho-fundo); font-family: var(--serif); font-size: 1.4rem; }
+.passos strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.3rem; color: var(--ouro-claro); }
+@media (max-width: 760px) { .passos { grid-template-columns: 1fr; } }
+
+/* ---------- letreiro em movimento ---------- */
+.toldo { display: block; padding-inline: 0; }
+.toldo-trilho { display: flex; width: max-content; animation: correr 30s linear infinite; }
+.toldo-trilho span { display: inline !important; padding-inline: 2rem; }
+@keyframes correr { to { transform: translateX(-50%); } }
+
+/* ---------- entrada suave ao rolar ---------- */
+.revela { opacity: 0; translate: 0 28px; transition: opacity .7s ease, translate .7s ease; }
+.revela.visivel { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .toldo-trilho { animation: none; } .revela { opacity: 1; translate: 0 0; transition: none; } }
 </style>
 </head>
 <body>
@@ -368,9 +403,7 @@ a.ccard-val:hover { text-decoration: underline; text-decoration-thickness: 2px; 
     </div>
   </section>
 
-  <div class="toldo" aria-hidden="true">
-    <span>Almoço • Self Service</span><span>Almoço • Self Service</span><span>Almoço • Self Service</span>
-  </div>
+  <div class="toldo" aria-hidden="true"><div class="toldo-trilho"><span>Almoço • Self Service</span><span>★</span><span>Comida caseira</span><span>★</span><span>Almoço • Self Service</span><span>★</span><span>Comida caseira</span><span>★</span><span>Almoço • Self Service</span><span>★</span><span>Comida caseira</span><span>★</span><span>Almoço • Self Service</span><span>★</span><span>Comida caseira</span><span>★</span><span>Almoço • Self Service</span><span>★</span><span>Comida caseira</span><span>★</span><span>Almoço • Self Service</span><span>★</span><span>Comida caseira</span><span>★</span><span>Almoço • Self Service</span><span>★</span><span>Comida caseira</span><span>★</span><span>Almoço • Self Service</span><span>★</span><span>Comida caseira</span><span>★</span></div></div>
 
   <section class="resumo" id="informacoes" aria-labelledby="titulo-resumo">
     <div class="wrap">
@@ -405,6 +438,21 @@ a.ccard-val:hover { text-decoration: underline; text-decoration-thickness: 2px; 
             <span class="info-val" data-horario>Segunda a sábado, 11h às 15h</span>
           </span>
         </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao destaques" id="destaques" aria-labelledby="titulo-destaques">
+    <div class="wrap">
+      <div class="cabeca">
+        <h2 id="titulo-destaques">Dá para sentir o sabor</h2>
+        <p class="lead">Algumas delícias do nosso buffet. A seleção do dia pode variar.</p>
+      </div>
+      <ul class="dest-grid">
+        <li class="revela"><img src="images/restaurante/frango-grelhado.png" loading="lazy" decoding="async" alt="Frango grelhado sobre folhas verdes"><span>Frango grelhado</span></li>
+        <li class="revela"><img src="images/restaurante/torta-de-legumes.png" loading="lazy" decoding="async" alt="Torta salgada de legumes com tomate"><span>Torta de legumes</span></li>
+        <li class="revela"><img src="images/restaurante/quiche-de-espinafre.png" loading="lazy" decoding="async" alt="Quiche salgada com folhas verdes"><span>Quiche</span></li>
+        <li class="revela"><img src="images/restaurante/salada-tomate-seco.png" loading="lazy" decoding="async" alt="Salada de folhas com tomate seco"><span>Salada com tomate seco</span></li>
       </ul>
     </div>
   </section>
@@ -479,6 +527,18 @@ a.ccard-val:hover { text-decoration: underline; text-decoration-thickness: 2px; 
         <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
         Preço médio: <strong data-preco>R$ 20,00 a R$ 40,00 por pessoa</strong>
       </p>
+    </div>
+  </section>
+
+  <section class="faixa-foto" aria-labelledby="titulo-passos">
+    <div class="wrap">
+      <h2 id="titulo-passos">Seu prato, do seu jeito</h2>
+      <ul class="passos">
+        <li class="revela"><strong>Comece pelas saladas</strong>Folhas, grãos e saladas preparadas.</li>
+        <li class="revela"><strong>Escolha os pratos quentes</strong>Arroz, massas, carnes e acompanhamentos.</li>
+        <li class="revela"><strong>Sente e aproveite</strong>Um almoço com gosto de casa.</li>
+      </ul>
+      <a class="btn btn-ouro" data-maps href="#" target="_blank" rel="noopener noreferrer">Vir almoçar</a>
     </div>
   </section>
 
@@ -776,6 +836,18 @@ a.ccard-val:hover { text-decoration: underline; text-decoration-thickness: 2px; 
   });
   $("#lightbox-fechar").addEventListener("click", function () { lb.close(); });
   lb.addEventListener("click", function (e) { if (e.target === lb) { lb.close(); } });
+  // ---- Entrada suave ao rolar ----
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (itens) {
+      itens.forEach(function (i) {
+        if (i.isIntersecting) { i.target.classList.add("visivel"); obs.unobserve(i.target); }
+      });
+    }, { threshold: .12 });
+    $$(".prato-card, .galeria .foto-box, .info").forEach(function (el) { el.classList.add("revela"); });
+    $$(".revela").forEach(function (el) { obs.observe(el); });
+  } else {
+    $$(".revela").forEach(function (el) { el.classList.add("visivel"); });
+  }
 </script>
 </body>
 </html>
